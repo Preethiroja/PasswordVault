@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Password Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🔐 <strong>Password Vault</strong></div>
+      <div class="top-actions">
+        <button id="themeToggle" title="Toggle theme">🌗</button>
+        <span id="status" class="status">Locked</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- AUTH -->
+      <section id="authSection" class="card grid">
+        <div id="firstRun" class="panel">
+          <h2>Create Master Password</h2>
+          <input id="newMaster" placeholder="Master password" type="password" />
+          <input id="confirmMaster" placeholder="Confirm password" type="password" />
+          <div class="row">
+            <div class="meter" id="masterStrength"><span style="width:0%"></span></div>
+            <button id="createMasterBtn" class="primary">Create Vault</button>
+          </div>
+          <small class="muted">Make it strong — it encrypts your entire vault locally.</small>
+        </div>
+
+        <div id="loginRun" class="panel hidden">
+          <h2>Unlock Vault</h2>
+          <input id="masterLogin" placeholder="Master password" type="password" />
+          <div class="row">
+            <button id="loginBtn" class="primary">Unlock</button>
+            <button id="resetBtn" class="danger">Reset Vault</button>
+          </div>
+          <small class="muted">Reset clears encrypted data in this browser — requires master password.</small>
+        </div>
+      </section>
+
+      <!-- VAULT UI -->
+      <section id="vaultSection" class="hidden">
+        <div class="dashboard card grid">
+          <div class="stats">
+            <div class="stat">Total <strong id="totalCount">0</strong></div>
+            <div class="stat">Favorites <strong id="favCount">0</strong></div>
+            <div class="stat">Weak <strong id="weakCount">0</strong></div>
+            <div class="stat">Expired <strong id="expCount">0</strong></div>
+          </div>
+
+          <div class="dash-actions">
+            <button id="lockBtn">🔒 Lock</button>
+            <button id="exportBtn">⬇️ Export (Encrypted)</button>
+            <label class="file-label">
+              ⬆️ Import
+              <input id="importFile" type="file" accept=".json" />
+            </label>
+            <button id="changeMasterBtn">🔁 Change Master</button>
+          </div>
+        </div>
+
+        <div class="card form-panel grid">
+          <div class="left">
+            <input id="site" placeholder="Site / App name" />
+            <input id="username" placeholder="Username / Email" />
+            <div class="pw-row">
+              <input id="password" placeholder="Password" type="password" />
+              <button id="genBtn" class="ghost">Gen</button>
+              <button id="showHideBtn" class="ghost">Show</button>
+              <div class="meter" id="pwStrength"><span style="width:0%"></span></div>
+            </div>
+
+            <select id="category">
+              <option>Other</option>
+              <option>Work</option>
+              <option>Social</option>
+              <option>Banking</option>
+            </select>
+
+            <textarea id="notes" placeholder="Notes (optional)"></textarea>
+
+            <div class="actions">
+              <button id="addBtn" class="primary">Add</button>
+              <button id="updateBtn" class="primary hidden">Update</button>
+              <button id="clearBtn" class="ghost">Clear</button>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="search-row">
+              <input id="search" placeholder="Search site / username / notes" />
+              <select id="filterCategory">
+                <option value="All">All</option>
+                <option>Work</option>
+                <option>Social</option>
+                <option>Banking</option>
+                <option>Other</option>
+              </select>
+              <select id="sortBy">
+                <option value="addedDesc">Newest</option>
+                <option value="siteAsc">Site A→Z</option>
+                <option value="weakFirst">Weak First</option>
+                <option value="expFirst">Expiring First</option>
+              </select>
+            </div>
+
+            <div id="list" class="list"></div>
+          </div>
+        </div>
+
+        <div class="card small-controls">
+          <button id="clearClipboardBtn" class="ghost">Clear Clipboard Now</button>
+          <small class="muted">Auto-lock after 60s inactivity • Clipboard clears after copy in 20s</small>
+        </div>
+      </section>
+
+      <!-- Change master modal -->
+      <div id="changeMasterModal" class="modal hidden card">
+        <h3>Change Master Password</h3>
+        <input id="oldMaster" placeholder="Current master password" type="password" />
+        <input id="newMaster2" placeholder="New master password" type="password" />
+        <input id="confirmMaster2" placeholder="Confirm new password" type="password" />
+        <div class="row">
+          <button id="doChangeBtn" class="primary">Change</button>
+          <button id="cancelChange" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <small>Built with Web Crypto API • Encrypted local backup available</small>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
